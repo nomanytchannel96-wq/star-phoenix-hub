@@ -1,70 +1,20 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ur" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>My Website</title>
+  <title>میڈیا ہب</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <header class="navbar">
-    <div class="container nav-wrap">
-      <a href="#" class="logo">MyBrand</a>
-      <button id="menu-btn" class="menu-btn" aria-label="Toggle Menu">☰</button>
-      <nav id="nav-links" class="nav-links">
-        <a href="#features">Features</a>
-        <a href="#contact">Contact</a>
-      </nav>
-    </div>
-  </header>
-
-  <section class="hero">
-    <div class="container">
-      <h1>Build Clean Websites Fast</h1>
-      <p>A simple, responsive starter template ready for your ideas.</p>
-      <a href="#contact" class="btn">Get Started</a>
-    </div>
-  </section>
-
-  <section id="features" class="features">
-    <div class="container">
-      <h2>Features</h2>
-      <div class="grid">
-        <div class="card">
-          <h3>Fast Setup</h3>
-          <p>Start with clean HTML, CSS, and JavaScript without heavy tools.</p>
-        </div>
-        <div class="card">
-          <h3>Responsive</h3>
-          <p>Looks great on mobile phones, tablets, and desktop screens.</p>
-        </div>
-        <div class="card">
-          <h3>Easy to Edit</h3>
-          <p>Clear structure so you can change colors, text, and sections easily.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="contact" class="contact">
-    <div class="container">
-      <h2>Contact Us</h2>
-      <form id="contact-form" class="form">
-        <input type="text" id="name" placeholder="Your Name" />
-        <input type="email" id="email" placeholder="Your Email" />
-        <textarea id="message" rows="4" placeholder="Your Message"></textarea>
-        <button type="submit" class="btn">Send Message</button>
-        <p id="form-status" class="status"></p>
-      </form>
-    </div>
-  </section>
-
-  <footer class="footer">
-    <div class="container">
-      <p>© 2026 MyBrand. All rights reserved.</p>
-    </div>
-  </footer>
-
+  <nav class="nav"><strong>میڈیا ہب</strong><a href="#upload">اپ لوڈ</a><a href="#files">فائلز</a></nav>
+  <header class="hero"><h1>فائل شیئرنگ اور ویڈیو ہب</h1><p>اپنی ویڈیوز اور فائلیں محفوظ رکھیں۔</p></header>
+  <main class="container">
+    <section id="upload" class="card"><input type="file" id="fileInput" multiple /></section>
+    <section id="files" class="grid" id="fileList"></section>
+    <form id="shareForm" class="card"><input type="email" id="shareEmail" placeholder="ای میل" required /><button type="submit">شیئر</button></form>
+  </main>
+  <footer class="footer">© 2026 میڈیا ہب</footer>
   <script src="script.js"></script>
 </body>
 </html>
