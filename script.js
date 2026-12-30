@@ -1,26 +1,17 @@
-const menuBtn = document.getElementById("menu-btn");
-const navLinks = document.getElementById("nav-links");
-const contactForm = document.getElementById("contact-form");
-const formStatus = document.getElementById("form-status");
-
-menuBtn.addEventListener("click", () => {
-  navLinks.classList.toggle("active");
+const input = document.getElementById('fileInput');
+const list = document.getElementById('files');
+input.addEventListener('change', () => {
+  list.innerHTML = '';
+  [...input.files].forEach(f => {
+    const div = document.createElement('div');
+    div.className = 'card';
+    div.textContent = f.name;
+    if (f.type.startsWith('video/')) {
+      const v = document.createElement('video');
+      v.src = URL.createObjectURL(f); v.controls = true; v.style.width = '100%';
+      div.appendChild(v);
+    }
+    list.appendChild(div);
+  });
 });
-
-contactForm.addEventListener("submit", (e) => {
-  e.preventDefault();
-
-  const name = document.getElementById("name").value.trim();
-  const email = document.getElementById("email").value.trim();
-  const message = document.getElementById("message").value.trim();
-
-  if (!name || !email || !message) {
-    formStatus.style.color = "#dc2626";
-    formStatus.textContent = "Please fill in all fields.";
-    return;
-  }
-
-  formStatus.style.color = "#16a34a";
-  formStatus.textContent = "Message ready! Thanks for reaching out.";
-  contactForm.reset();
-});
+document.getElementById('shareForm').addEventListener('submit', e => { e.preventDefault(); alert('لنک بھیج دیا گیا'); });
